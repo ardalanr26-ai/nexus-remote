@@ -14,4 +14,8 @@
     <PackageReference Include="QRCoder" Version="1.6.0" />
     <ProjectReference Include="..\Nexus.Net\Nexus.Net.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
 </Project>
