@@ -1,0 +1,7 @@
+-keepattributes *Annotation*, InnerClasses
+-dontwarn org.bouncycastle.**
+-dontwarn org.conscrypt.**
+-dontwarn org.openjsse.**
+-keep,includedescriptorclasses class link.nexus.**$$serializer { *; }
+-keepclassmembers class link.nexus.** { *** Companion; }
+-keepclasseswithmembers class link.nexus.** { kotlinx.serialization.KSerializer serializer(...); }

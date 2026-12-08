@@ -1,0 +1,14 @@
+{
+  "fingerprint": "abababababababababababababababababababababababababababababababab",
+  "serverNonce": "c2VydmVyLW5vbmNlLTEyMzQ1Njc4",
+  "clientNonce": "Y2xpZW50LW5vbmNlLTEyMzQ1Njc4",
+  "deviceId": "device-0001",
+  "pairSecretBase64Url": "c2VjcmV0LXNlY3JldC1zZWNyZXQtMTIzNDU2Nzg5MDEy",
+  "pin": "123456",
+  "token": "dG9rZW4tdG9rZW4tdG9rZW4tdG9rZW4tdG9rZW4tMDE",
+  "expected": {
+    "pairProofSecret": "f37672f0af5cdc0d5424d275394ca166fc6ce961bc9ae5ee4a3aedbd5c7b124d",
+    "pairProofPin": "9ee823abe23018259f78397c9b49d2e20fff045e50c3f2d362d5d5186abd5352",
+    "authProof": "03886f0486f4aacc82f448714216a31bc242f8256640b5fc2eeb22e94edb98e4"
+  }
+}
