@@ -9,11 +9,11 @@ class ProtocolTest {
     private fun v(k: String) = vectors[k]!!.jsonPrimitive.content
     private fun e(k: String) = vectors["expected"]!!.jsonObject[k]!!.jsonPrimitive.content
 
-    @Test fun proofsMatchCrossLanguageVectors() {
-        val args = arrayOf(v("serverNonce"), v("clientNonce"), v("fingerprint"), v("deviceId"))
-        assertEquals(e("pairProofSecret"), PairingCrypto.proof(PairingCrypto.decode(v("pairSecretBase64Url")), PairingCrypto.PAIR_LABEL, *args))
-        assertEquals(e("pairProofPin"), PairingCrypto.proof(v("pin").toByteArray(), PairingCrypto.PAIR_LABEL, *args))
-        assertEquals(e("authProof"), PairingCrypto.proof(PairingCrypto.decode(v("token")), PairingCrypto.AUTH_LABEL, *args))
+       @Test fun proofsMatchCrossLanguageVectors() {
+        val sn = v("serverNonce"); val cn = v("clientNonce"); val fp = v("fingerprint"); val id = v("deviceId")
+        assertEquals(e("pairProofSecret"), PairingCrypto.proof(PairingCrypto.decode(v("pairSecretBase64Url")), PairingCrypto.PAIR_LABEL, sn, cn, fp, id))
+        assertEquals(e("pairProofPin"), PairingCrypto.proof(v("pin").toByteArray(), PairingCrypto.PAIR_LABEL, sn, cn, fp, id))
+        assertEquals(e("authProof"), PairingCrypto.proof(PairingCrypto.decode(v("token")), PairingCrypto.AUTH_LABEL, sn, cn, fp, id))
     }
 
     @Test fun envelopeRoundtrip() {
